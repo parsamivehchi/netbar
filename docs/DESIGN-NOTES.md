@@ -102,6 +102,9 @@ does not reach the page by itself. On every release:
    and re-capture the gallery shot. `bash ~/.claude/scripts/pii-scan.sh . --images` must be green in BOTH repos
    (rules/public-demo-privacy.md - the first public shot leaked a real SSID + WAN IP).
 
+`README.md` and the pictures in `docs/readme/` show the version and the zip size: update them on every
+release, and make the framed panel pictures again after a panel change.
+
 ### Public repo (since 2026-09-01), full text
 
 `parsamivehchi/netbar` is PUBLIC and pinned. Nothing machine-specific or personal goes in:

@@ -6,5 +6,5 @@ purposes.
 
 **Using NetBar in a commercial product, service, or workplace deployment
 requires a commercial license.** Get in touch through the contact form at
-[mivehchi.app/netbar](https://mivehchi.app/netbar#contact) and describe how
+[mivehchi.app/contact](https://mivehchi.app/contact) and describe how
 you want to use it - simple asks get simple answers.

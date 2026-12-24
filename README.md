@@ -1,148 +1,103 @@
-# NetBar
+<p align="center">
+  <a href="https://mivehchi.app/netbar"><picture><source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="docs/readme/hero-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/hero-phone-light.svg"><img alt="NetBar: live network speed in your Mac menu bar, the details one click away. macOS 26+, Apple silicon. Version: 1.4.1. Built with: Swift 6, SwiftUI. Licence: PolyForm NC." src="docs/readme/hero-light.svg"></picture></a>
+</p>
 
-**A native SwiftUI menu bar network monitor for macOS.** Live download and upload speed in the
-menu bar, and a click-open panel with your Wi-Fi name, interface, local IP, router, public IP,
-session totals and a two-minute sparkline you can hover to inspect any moment.
+NetBar is a native SwiftUI menu bar network monitor for macOS. Live download and upload speed sit in the menu bar; a click opens a panel with your Wi-Fi name, interface, local IP, router, public IP, session totals and a two-minute graph you can hover. It reads the kernel's own counters: no shell-outs and no helper processes.
 
-It reads the kernel's own 64-bit interface counters over `sysctl` - no shell-outs, no agents,
-no background network calls - and idles at about 0.18% CPU in 17 MB of memory.
+<p align="center">
+  <a href="https://mivehchi.app/netbar"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="docs/readme/card-download-dark.svg"><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/card-download-phone-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/card-download-mid-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/card-download-phone-light.svg"><source media="(max-width: 1279px)" srcset="docs/readme/card-download-mid-light.svg"><img alt="Download: A zip for macOS 26 and later. v1.4.1 · 209 KB. Get." src="docs/readme/card-download-light.svg"></picture></a>
+  <a href="#privacy-mode"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="docs/readme/card-privacy-dark.svg"><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/card-privacy-phone-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/card-privacy-mid-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/card-privacy-phone-light.svg"><source media="(max-width: 1279px)" srcset="docs/readme/card-privacy-mid-light.svg"><img alt="Privacy mode: Mask the network name and IP addresses. In the app. See." src="docs/readme/card-privacy-light.svg"></picture></a>
+  <a href="#build-from-source"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="docs/readme/card-build-dark.svg"><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/card-build-phone-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/card-build-mid-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/card-build-phone-light.svg"><source media="(max-width: 1279px)" srcset="docs/readme/card-build-mid-light.svg"><img alt="Build it: One script. Xcode is not needed. From source. Read." src="docs/readme/card-build-light.svg"></picture></a>
+</p>
 
-![The NetBar panel on sample data](docs/panel.png)
+<p align="center">
+  <a href="https://mivehchi.app/netbar">Download</a> ·
+  <a href="docs/how-it-works.md">How it works</a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="LICENSE">Licence</a>
+</p>
 
-*Screenshots are rendered from the app's built-in demo fixture. Every value in them is sample data
-(RFC 5737 addresses, a placeholder SSID); NetBar never ships a capture of a live session.*
+<p align="center">
+  <a href="https://mivehchi.app/netbar"><picture><source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="docs/readme/strip-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/strip-phone-light.svg"><img alt="2 s: Sampling while traffic moves, slower when quiet. 64-bit: Kernel interface counters, read with sysctl. 2 min: Sparkline you can hover to read any moment. 16 MB: Memory, v1.4 release build, panel closed" src="docs/readme/strip-light.svg"></picture></a>
+</p>
 
-The menu bar item, stacked style: arrow, auto-scaled value, small unit. Quiet lines dim.
+## In the menu bar
 
-![The stacked menu bar item](docs/menubar.png)
+<p align="center">
+  <a href="https://mivehchi.app/netbar"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/menubar-dark.svg"><img alt="The stacked menu bar item on sample data: down 512 Mb over up 24.6 Mb" src="docs/readme/menubar-light.svg"></picture></a>
+</p>
 
-Download: [mivehchi.app/netbar](https://mivehchi.app/netbar) (free, ~120 KB zip, macOS 26+).
+Arrow, value and a small unit on two lines. A quiet line dims. A wide one-line style can be picked in the panel.
 
-## What it shows
+## The panel
 
-| Surface | Content |
+<p align="center">
+  <a href="https://mivehchi.app/netbar"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/panel-dark.svg"><img alt="The NetBar panel on sample data: 512 Mb down and 24.6 Mb up, a two-minute graph, a Wi-Fi 6 row, network HomeNet-5G, Starlink links, interface en0, local IP 10.0.1.42, router 10.0.1.1, public IP 203.0.113.17, session totals and settings" src="docs/readme/panel-light.svg"></picture></a>
+  <a href="https://mivehchi.app/netbar"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/panel-privacy-dark.svg"><img alt="The same panel with privacy mode on: network name, local IP, router and public IP are shown as dots" src="docs/readme/panel-privacy-light.svg"></picture></a>
+</p>
+
+The pictures come from the app's built-in demo mode. Every value in them is sample data.
+
+| Where | What you see |
 |---|---|
-| Menu bar | Stacked two-line item (`↓12.4Mb` over `↑812Kb`, about 40 px wide) by default, or a wide one-line `↓12.4Mb ↑812Kb` form. Values auto-scale (Kb / Mb / Gb per second, or KB / MB / GB) with the unit drawn smaller; a line under 50 Kb/s dims |
-| Panel header | Current down / up, plus the two-minute peak and average; hovering the sparkline swaps in that moment's values and its age |
-| Sparkline | 60 samples x 2 s = the last two minutes, down in the accent colour, up in grey, with the scale's top value labelled |
-| Link row | Wi-Fi: generation (Wi-Fi 6), signal bars, band, channel and link rate. Ethernet, VPN or cellular: the kind and the negotiated link speed |
-| Starlink | Appears only when a dish answers on your LAN: a **Dishy** link to the dish status page and, if you configure one, a **Dashboard** link to a page of your own |
-| Rows | Network name, interface (a picker when more than one is up), local IPv4, router, public IP (fetched only while the panel is open, cached 5 min, can be switched off), session totals with a since-time and a reset button. Click any value to copy it |
-| Footer | Bar style and unit pickers, privacy mode, public-IP lookup switch, launch-at-login (SMAppService), Quit |
+| Menu bar | Stacked two-line item (default) or a wide one-line form. Values scale by themselves (Kb, Mb or Gb per second, or KB, MB, GB); a line under 50 Kb/s dims |
+| Panel header | Current down and up, plus the peak and average of the graph; hovering the graph shows that moment's values and its age |
+| Graph | The last 60 samples (two minutes at 2 s, longer after quiet spells), down in the accent colour, up in grey, with the top value labelled |
+| Link row | Wi-Fi: generation, signal bars, band and link rate, with signal details on hover. Ethernet, VPN or cellular: the kind and the negotiated link speed |
+| Starlink | Only when a dish answers on your network: a link to the dish's status page and, if you set one, to a page of your own |
+| Rows | Network name, interface (a picker when more than one is up), local IPv4, router, public IP, session totals with a reset button. Click a network name or address to copy it |
+| Footer | Bar style and units, privacy mode, public IP lookup switch, launch at login, Quit |
 
 ## Privacy mode
 
-Sharing your screen, recording a demo, or just do not want the network name on a menu you open
-often? Tick **Privacy mode** in the footer: the Wi-Fi name, local IP, router and public IP render
-as dots. The eye button reveals them for eight seconds. A masked row copies nothing to the
-clipboard, and the **Look up public IP** switch stops the app from ever asking the internet for
-your address.
+Sharing your screen or recording a demo? Tick **Privacy mode** in the panel: the Wi-Fi name, local IP, router and public IP show as dots. The eye button reveals them for eight seconds. A masked row copies nothing to the clipboard.
 
-![The panel with privacy mode on](docs/panel-privacy.png)
-
-## Starlink
-
-When the panel opens, NetBar makes one TCP handshake to the dish's fixed address
-(`192.168.100.1:9200`). That stays on your LAN and moves zero bytes over the satellite link. If a
-dish answers, a **Starlink** row appears with a **Dishy** link to the dish's own status page and,
-optionally, a **Dashboard** link to any https page you name:
-
-```sh
-defaults write com.parsa.netbar starlinkDashboardURL https://example.com
-# remove it again
-defaults delete com.parsa.netbar starlinkDashboardURL
-```
-
-The row is hidden on every other network. A Starlink router in bypass mode needs a static route
-to `192.168.100.0/24` for the dish to be reachable at all.
-
-## Interface picker
-
-NetBar counts one interface, never a sum: the system's primary interface by default. When more
-than one is up with an address (a VPN's `utun` next to Wi-Fi, say), the **Interface** row becomes
-a menu and you can pin the one the menu bar counts. The choice persists; while a pinned interface
-is down the row reads "down, using auto" and the primary interface is counted until it returns.
+The public IP comes from `api.ipify.org` and is asked for only while the panel is open. **Look up public IP** switches that off.
 
 ## Install
 
-1. Unzip and move `NetBar.app` to your Applications folder.
-2. First open: right-click the app and choose Open. NetBar is not notarized (it is a free,
-   locally built tool), so macOS may also ask you to allow it under System Settings >
-   Privacy & Security.
-3. The Wi-Fi name needs Location access on macOS 14 and later (Apple gates the SSID behind it).
-   The panel shows a Grant access link; NetBar uses the permission for nothing else.
+1. [Download the zip](https://mivehchi.app/netbar) (v1.4.1, 209 KB, free for noncommercial use), unzip it and move `NetBar.app` to your Applications folder.
+2. Open it once. NetBar is not notarized by Apple, so macOS blocks it. Then go to System Settings > Privacy & Security and click **Open Anyway** ([Apple's steps](https://support.apple.com/guide/mac-help/mh40616/26/mac/26)).
+3. To show the Wi-Fi name, click **Grant access** in the panel and allow Location (macOS ties the network name to it). NetBar uses the permission for nothing else.
+
+Needs macOS 26 or later on Apple silicon.
 
 ## Build from source
 
-No Xcode required - the CommandLineTools `swiftc` is enough:
+The CommandLineTools `swiftc` is enough; Xcode is not needed.
 
 ```sh
-./build.sh                       # -> build/NetBar.app (ad-hoc signed)
+git clone https://github.com/parsamivehchi/netbar.git
+cd netbar
+./build.sh                # builds build/NetBar.app, ad-hoc signed
+```
+
+To keep it, copy it to one fixed place and sign it there. The Location grant and the login item belong to the signed app at its path, and a rebuild changes the signature.
+
+```sh
 ditto --norsrc --noextattr --noacl build/NetBar.app ~/Applications/NetBar.app
 codesign --force --sign - ~/Applications/NetBar.app
 open ~/Applications/NetBar.app
 ```
 
-`project.yml` is provided for machines with full Xcode (`xcodegen generate`, then build the
-NetBar scheme). Deploy to a stable path: ad-hoc signatures change on every rebuild, and the
-Location grant and the login item are bound to the signed bundle at its path.
+`project.yml` is there for machines with full Xcode (`xcodegen generate`, then build the NetBar scheme).
 
-## Demo mode and screenshots
+## What it does not do
 
-```sh
-NETBAR_DEMO=1 build/NetBar.app/Contents/MacOS/NetBar
-```
+- It does not show traffic per app.
+- It does not add interfaces together: it counts one at a time.
+- It does not keep history. The graph and session totals are gone when you quit.
+- It does not run a speed test.
+- It does not update itself.
+- It does not run on Intel Macs or on macOS older than 26.
 
-runs the app on the fixed sample values in `Sources/Demo/DemoFixture.swift` - nothing is
-sampled, no Location prompt, no public-IP request. Add a path to render the panel headlessly
-to a 2x PNG and exit, which is how `docs/panel.png` is produced:
+## More
 
-```sh
-NETBAR_DEMO=1 NETBAR_RENDER_PANEL="$PWD/docs/panel.png" build/NetBar.app/Contents/MacOS/NetBar
-NETBAR_DEMO=1 NETBAR_DEMO_PRIVACY=1 NETBAR_RENDER_PANEL="$PWD/docs/panel-privacy.png" build/NetBar.app/Contents/MacOS/NetBar
-NETBAR_DEMO=1 NETBAR_RENDER_LABEL="$PWD/docs/menubar.png" build/NetBar.app/Contents/MacOS/NetBar
-```
+- [How it works](docs/how-it-works.md): sampling, interface picker, Starlink, battery use, demo mode
+- [Design notes](docs/DESIGN-NOTES.md)
+- [Contributing](CONTRIBUTING.md)
 
-Use these for any screenshot you publish. A capture of a live session carries your real
-network name and addresses.
+## Licence
 
-## Battery
-
-NetBar is built to be forgotten about. Sampling runs at 2 s while traffic moves or the panel is
-open, backs off to 4 s after ten quiet ticks, and to 6 s under Low Power Mode; every sleep has a
-wide tolerance so macOS can coalesce the wakeup with others. Each tick is one `sysctl` call into a
-reused buffer (the size probe only reruns when an interface appears or vanishes). Sub-megabit
-rates are quantized to 50 Kb steps, so background chatter does not change the label, and an
-unchanged label means the cached image is reused and the menu bar is not asked to relayout.
-Wi-Fi radio details and the public IP are read only while the panel is open. Sampling pauses
-entirely while the displays sleep.
-
-Measured on a release build, panel closed, settled: 0.25% average CPU over 120 s and 17 MB.
-
-## How it works
-
-- **Counters**: `sysctl NET_RT_IFLIST2` with 64-bit `if_data64` records (32-bit `getifaddrs`
-  counters wrap in about 34 s at 1 Gbps), read every 2 s.
-- **One interface**: the primary interface from `SCDynamicStore`
-  (`State:/Network/Global/IPv4`), or the one you pin in the picker; VPN traffic is never
-  double-counted across `utun` and `en0`.
-- **Adaptive cadence**: 2 s active, 4 s quiet, 6 s quiet under Low Power Mode; see Battery.
-- **Sleep aware**: sampling pauses when the displays sleep and the baseline resets on wake, so
-  the first tick after wake is not hours of traffic at once.
-- **Menu bar cost**: the label is fixed-width (figure-space padded, monospaced digits) and only
-  reassigned when its text changes; the stacked style is a cached template `NSImage`, because
-  `MenuBarExtra` flattens text labels to a single line.
-- **Public IP**: fetched from `api.ipify.org` only while the panel is open, never in the
-  background.
-
-Measured on a release build with the panel closed: 0.18% average CPU over 60 s (`ps -o cputime`
-delta) and 17 MB (`footprint`).
-
-## Requirements
-
-macOS 26 or later, Apple silicon. Swift 6, SwiftUI `MenuBarExtra`, `@Observable`.
-
-## License
-
-[PolyForm Noncommercial 1.0.0](LICENSE) - free for personal and other noncommercial use.
-Commercial use needs a license; see [COMMERCIAL.md](COMMERCIAL.md).
+[PolyForm Noncommercial 1.0.0](LICENSE): the source is public and free for personal and other noncommercial use. Commercial use needs a licence; see [COMMERCIAL.md](COMMERCIAL.md).
