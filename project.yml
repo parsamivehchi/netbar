@@ -14,6 +14,7 @@ targets:
     platform: macOS
     sources:
       - Sources
+      - Resources/Assets.xcassets
     dependencies:
       - sdk: CoreWLAN.framework
       - sdk: CoreLocation.framework
@@ -23,6 +24,7 @@ targets:
       base:
         # Ad-hoc SIGNED (battcal style), not CODE_SIGNING_ALLOWED=false: TCC location
         # attribution and SMAppService both want a signed bundle.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual
         ENABLE_HARDENED_RUNTIME: NO
