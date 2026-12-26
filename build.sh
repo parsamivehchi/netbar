@@ -15,6 +15,14 @@ swiftc -O -parse-as-library \
 
 cp Info.plist "$APP/Contents/Info.plist"
 
+# App icon: iconutil ships with macOS, so no Xcode is needed here either. The PNGs in the
+# appiconset already carry the iconset names (16 and 32 px are drawn for those sizes).
+ICONSET=build/AppIcon.iconset
+rm -rf "$ICONSET"
+mkdir -p "$ICONSET" "$APP/Contents/Resources"
+cp Resources/Assets.xcassets/AppIcon.appiconset/icon_*.png "$ICONSET/"
+iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
+
 # Ad-hoc sign (TCC location attribution + SMAppService want a signed bundle).
 codesign --force --sign - "$APP"
 
