@@ -15,13 +15,19 @@ swiftc -O -parse-as-library \
 
 cp Info.plist "$APP/Contents/Info.plist"
 
-# App icon: iconutil ships with macOS, so no Xcode is needed here either. The PNGs in the
-# appiconset already carry the iconset names (16 and 32 px are drawn for those sizes).
+# App icon. The PNGs in the appiconset already carry the iconset names (16 and 32 px are drawn
+# for those sizes), and iconutil ships with macOS. Resources/Assets.car is the same pictures
+# compiled ahead of time, so Xcode is still not needed here: without it macOS 27 draws the small
+# sizes shrunk inside a second tile. After changing a picture, remake it on a Mac with Xcode:
+#   xcrun actool Resources/Assets.xcassets --compile Resources --app-icon AppIcon \
+#     --platform macosx --minimum-deployment-target 26.0 --output-partial-info-plist /tmp/p.plist
+#   rm Resources/AppIcon.icns
 ICONSET=build/AppIcon.iconset
 rm -rf "$ICONSET"
 mkdir -p "$ICONSET" "$APP/Contents/Resources"
 cp Resources/Assets.xcassets/AppIcon.appiconset/icon_*.png "$ICONSET/"
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
+cp Resources/Assets.car "$APP/Contents/Resources/Assets.car"
 
 # Ad-hoc sign (TCC location attribution + SMAppService want a signed bundle).
 codesign --force --sign - "$APP"

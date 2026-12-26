@@ -14,7 +14,7 @@ targets:
     platform: macOS
     sources:
       - Sources
-      - Resources
+      - Resources/Assets.xcassets
     dependencies:
       - sdk: CoreWLAN.framework
       - sdk: CoreLocation.framework
