@@ -404,10 +404,15 @@ final class AppViewModel {
     private func workspaceEvents(_ name: Notification.Name) -> AsyncStream<Void> {
         let nc = NSWorkspace.shared.notificationCenter
         return AsyncStream { continuation in
-            let token = nc.addObserver(forName: name, object: nil, queue: nil) { _ in
-                continuation.yield()
+            // notifications(named:) is an AsyncSequence, so the sleep/wake watchers
+            // do not capture a non-Sendable observer token (Swift 6 / Xcode 27).
+            let task = Task {
+                for await _ in nc.notifications(named: name) {
+                    continuation.yield()
+                }
+                continuation.finish()
             }
-            continuation.onTermination = { _ in nc.removeObserver(token) }
+            continuation.onTermination = { _ in task.cancel() }
         }
     }
 

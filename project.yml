@@ -8,6 +8,8 @@ settings:
     SWIFT_VERSION: "6.0"
     MACOSX_DEPLOYMENT_TARGET: "26.0"
     PRODUCT_BUNDLE_IDENTIFIER: com.parsa.netbar
+    MARKETING_VERSION: "1.4.1"
+    CURRENT_PROJECT_VERSION: "6"
 targets:
   NetBar:
     type: application
@@ -29,7 +31,30 @@ targets:
         CODE_SIGN_STYLE: Manual
         ENABLE_HARDENED_RUNTIME: NO
         ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Info.plist
+  NetBarTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - Sources/Models
+    settings:
+      base:
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_LSUIElement: true
-        INFOPLIST_KEY_CFBundleDisplayName: NetBar
-        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "NetBar reads your Wi-Fi network name to display it. Location is never tracked."
+        PRODUCT_BUNDLE_IDENTIFIER: com.parsa.netbar.tests
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+schemes:
+  NetBar:
+    build:
+      targets:
+        NetBar: all
+        NetBarTests: [test]
+    test:
+      targets:
+        - NetBarTests
+    run:
+      config: Debug
+    archive:
+      config: Release
